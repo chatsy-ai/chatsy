@@ -15,6 +15,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.9] - 2026-03-15
+### Changed
+- Standardized test import to direct `require()` (no `.default` needed with prepare-package v2 footer)
+- Added both ESM and CJS import examples to README
+- Updated prepare-package to `^2.0.7`
+- Fixed changelog version numbering
+
+---
 ## [2.0.7] - 2026-03-14
 ### Changed
 - Replaced custom esbuild `build.js` with `prepare-package` build system
@@ -36,7 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Badge auto-dismisses with scale-out animation when chat is opened
 
 ---
-## [2.0.4] - 2026-03-11
+## [2.0.0] - 2026-03-11
 ### BREAKING
 - Replaced `endUserId` option with rich `user` object (`id`, `firstName`, `lastName`, `email`, `photoURL`, plus arbitrary fields)
 - Removed `data-end-user-id` and `data-api-url` script tag attributes from CDN auto-init
@@ -56,6 +64,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - README updated with new user/context configuration and `setUser()` documentation
 
 ---
-## [2.0.0] - 2024-06-19
+## [1.0.0] - 2024-06-19
 ### Added
 - Initial release of the project 🚀

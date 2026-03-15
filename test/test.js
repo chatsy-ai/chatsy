@@ -2,7 +2,7 @@ const pkg = require('../package.json');
 const assert = require('assert');
 
 describe(`${pkg.name} v${pkg.version}`, () => {
-  const Chatsy = require('../dist/index.js').default;
+  const Chatsy = require('../dist/index.js');
 
   // ── Constructor ──────────────────────────────────────────────────────
   describe('constructor', () => {

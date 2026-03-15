@@ -46,8 +46,14 @@ npm install chatsy
 ```
 
 ```js
+// ESM
 import Chatsy from 'chatsy';
 
+// CommonJS
+const Chatsy = require('chatsy');
+```
+
+```js
 const chat = new Chatsy('YOUR_AGENT_ID');
 ```
 
