@@ -95,6 +95,9 @@ class Chatsy {
     // Update button icon to close
     updateButtonIcon(this, true);
 
+    // Notify iframe so it can focus input and scroll to bottom
+    postToIframe(this, 'chatsy:open', {});
+
     emit(this, 'open');
   }
 

@@ -15,6 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.10] - 2026-03-19
+### Added
+- Send `chatsy:open` postMessage to iframe when chat opens, allowing embed to focus input and scroll to bottom
+
+---
 ## [2.0.9] - 2026-03-15
 ### Changed
 - Standardized test import to direct `require()` (no `.default` needed with prepare-package v2 footer)
