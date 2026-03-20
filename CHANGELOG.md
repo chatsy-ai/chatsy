@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.11] - 2026-03-19
+### Changed
+- Delay `chatsy:open` postMessage by 300ms to ensure iframe is visible before sending
+- Focus the iframe after sending the open event for better input focus handling
+
+---
 ## [2.0.10] - 2026-03-19
 ### Added
 - Send `chatsy:open` postMessage to iframe when chat opens, allowing embed to focus input and scroll to bottom

@@ -96,7 +96,13 @@ class Chatsy {
     updateButtonIcon(this, true);
 
     // Notify iframe so it can focus input and scroll to bottom
-    postToIframe(this, 'chatsy:open', {});
+    // Delay to ensure iframe is visible and can receive focus
+    setTimeout(() => {
+      postToIframe(this, 'chatsy:open', {});
+      if (this._iframe) {
+        this._iframe.focus();
+      }
+    }, 300);
 
     emit(this, 'open');
   }
