@@ -7,7 +7,8 @@
   <style>
     body { font-family: -apple-system, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
     h1 { font-size: 24px; }
-    .controls { display: flex; gap: 8px; margin: 20px 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+    .url-badge { font-size: 13px; font-family: monospace; padding: 6px 12px; background: #e8f5e9; border-radius: 6px; display: flex; align-items: center; }
     button { padding: 8px 16px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #fff; }
     button:hover { background: #f5f5f5; }
     pre { background: #f5f5f5; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
@@ -26,6 +27,8 @@
     <button onclick="chatsy.send('Hello from API!')">Send "Hello"</button>
     <button onclick="logMessages()">Log Messages</button>
     <button onclick="chatsy.destroy()">Destroy</button>
+    <button onclick="switchUrl()">Switch to Production</button>
+    <span class="url-badge" id="url-badge"></span>
   </div>
 
   <h3>Programmatic Usage</h3>
@@ -58,9 +61,12 @@ chat.open();
   <!-- Load the CDN build -->
   <script src="../dist/chatsy.min.js"></script>
   <script>
+    // ---- Config ----
+    var LOCAL_URL = 'https://192.168.86.69:4000';
+
     // Create instance programmatically (replace with a real agent ID for testing)
     var chatsy = new Chatsy('test-agent-id', {
-      _embedUrl: 'https://localhost:4000',
+      _embedUrl: LOCAL_URL,
       settings: {
         button: { backgroundColor: '#0066FF' },
       },
@@ -81,8 +87,31 @@ chat.open();
     chatsy.on('message', function(msg) { log('message: ' + JSON.stringify(msg)); });
     chatsy.on('error', function(err) { log('error: ' + err); });
 
+    document.getElementById('url-badge').textContent = LOCAL_URL;
+
     function logMessages() {
       log('messages: ' + JSON.stringify(chatsy.getMessages()));
+    }
+
+    var isLocal = true;
+    function switchUrl() {
+      chatsy.destroy();
+      isLocal = !isLocal;
+      var opts = {
+        settings: { button: { backgroundColor: '#0066FF' } },
+      };
+      if (isLocal) {
+        opts._embedUrl = LOCAL_URL;
+      }
+      chatsy = new Chatsy('test-agent-id', opts);
+      chatsy.on('ready', function() { log('ready'); });
+      chatsy.on('open', function() { log('open'); });
+      chatsy.on('close', function() { log('close'); });
+      chatsy.on('message', function(msg) { log('message: ' + JSON.stringify(msg)); });
+      chatsy.on('error', function(err) { log('error: ' + err); });
+      var label = isLocal ? LOCAL_URL : 'chatsy.ai';
+      document.getElementById('url-badge').textContent = label;
+      log('Switched to ' + label);
     }
   </script>
 </body>

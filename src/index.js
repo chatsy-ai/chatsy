@@ -8,7 +8,7 @@
 import { VERSION, IS_BROWSER, DEFAULTS } from './lib/constants.js';
 import { deepMerge, log, logWarn } from './lib/utils.js';
 import { createButton, updateButtonIcon, hideBadge } from './lib/button.js';
-import { createIframe, postToIframe } from './lib/iframe.js';
+import { createIframe, syncMobileStyles, postToIframe } from './lib/iframe.js';
 import { emit, onMessage } from './lib/events.js';
 
 // Unique instance counter
@@ -43,6 +43,9 @@ class Chatsy {
     this._iframe = null;
     this._overlay = null;
     this._pendingSend = null;
+    this._savedBodyStyles = null;
+    this._savedHtmlStyles = null;
+    this._savedScrollY = 0;
 
     log(`Initializing instance ${this._instanceId}`, { agentId, options: this._options });
 
@@ -71,7 +74,8 @@ class Chatsy {
       return;
     }
 
-    log('Opening chat');
+    const isMobile = window.innerWidth <= 480;
+    log('Opening chat', { isMobile, innerWidth: window.innerWidth, innerHeight: window.innerHeight });
 
     // Hide notification badge
     hideBadge(this);
@@ -81,15 +85,54 @@ class Chatsy {
       createIframe(this);
     }
 
+    // Re-sync mobile/desktop styles in case viewport changed since last open
+    syncMobileStyles(this);
+
     this._isOpen = true;
     this._iframe.style.display = 'block';
     this._overlay.style.display = 'block';
 
+    log('Iframe styles after display:block', {
+      opacity: this._iframe.style.opacity,
+      transform: this._iframe.style.transform,
+      width: this._iframe.style.width,
+      height: this._iframe.style.height,
+      top: this._iframe.style.top,
+      bottom: this._iframe.style.bottom,
+    });
+
+    // Lock body scroll on mobile (same approach as Intercom)
+    if (isMobile) {
+      this._savedScrollY = window.scrollY;
+      const html = document.documentElement;
+      this._savedBodyStyles = {
+        overflow: document.body.style.overflow,
+        height: document.body.style.height,
+        overscrollBehavior: document.body.style.overscrollBehavior,
+      };
+      this._savedHtmlStyles = {
+        overflow: html.style.overflow,
+        height: html.style.height,
+      };
+      Object.assign(document.body.style, {
+        overflow: 'hidden',
+        height: '0',
+        overscrollBehavior: 'none',
+      });
+      Object.assign(html.style, {
+        overflow: 'hidden',
+        height: '0',
+      });
+    }
+
     // Animate in
     requestAnimationFrame(() => {
       this._iframe.style.opacity = '1';
-      this._iframe.style.transform = 'scale(1)';
+      if (!isMobile) {
+        this._iframe.style.transform = 'scale(1)';
+      }
       this._overlay.style.opacity = '1';
+      log('Animation frame fired', { opacity: this._iframe.style.opacity, transform: this._iframe.style.transform });
     });
 
     // Update button icon to close
@@ -115,9 +158,20 @@ class Chatsy {
     log('Closing chat');
     this._isOpen = false;
 
+    // Restore body scroll on mobile
+    if (this._savedBodyStyles) {
+      Object.assign(document.body.style, this._savedBodyStyles);
+      Object.assign(document.documentElement.style, this._savedHtmlStyles);
+      window.scrollTo(0, this._savedScrollY);
+      this._savedBodyStyles = null;
+      this._savedHtmlStyles = null;
+    }
+
     // Animate out
     this._iframe.style.opacity = '0';
-    this._iframe.style.transform = 'scale(0)';
+    if (window.innerWidth > 480) {
+      this._iframe.style.transform = 'scale(0)';
+    }
     this._overlay.style.opacity = '0';
 
     setTimeout(() => {
@@ -187,6 +241,15 @@ class Chatsy {
 
   destroy() {
     log(`Destroying instance ${this._instanceId}`);
+
+    // Restore body scroll if open on mobile
+    if (this._savedBodyStyles) {
+      Object.assign(document.body.style, this._savedBodyStyles);
+      Object.assign(document.documentElement.style, this._savedHtmlStyles);
+      window.scrollTo(0, this._savedScrollY);
+      this._savedBodyStyles = null;
+      this._savedHtmlStyles = null;
+    }
 
     if (IS_BROWSER) {
       window.removeEventListener('message', this._onMessage);

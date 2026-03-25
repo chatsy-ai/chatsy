@@ -15,6 +15,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.12] - 2026-03-25
+### Fixed
+- Mobile iframe now uses fixed positioning with all edges pinned, matching Intercom's approach
+- Lock body/html scroll when chat is open on mobile to prevent background page scrolling
+- Use opacity-only animation on mobile instead of scale transform (iOS Safari rendering issues)
+- Re-evaluate mobile/desktop styles on every open() to handle viewport resizes between opens
+- Solid dark overlay on mobile to mask gaps from keyboard/toolbar
+- Add touch-action: none on overlay to prevent scroll passthrough
+
+### Added
+- `npm run serve` script for testing on mobile devices over LAN
+- Test page: URL switcher button, wrapping controls, configurable LOCAL_URL
+
+---
 ## [2.0.11] - 2026-03-19
 ### Changed
 - Delay `chatsy:open` postMessage by 300ms to ensure iframe is visible before sending

@@ -1,6 +1,6 @@
 {
   "name": "chatsy",
-  "version": "2.0.11",
+  "version": "2.0.12",
   "description": "Embeddable AI chatbot widget. Add a chat widget to any website with one line of code.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -10,7 +10,8 @@
     "prepare": "node -e \"require('prepare-package')()\"",
     "test": "npm run build && mocha test/ --recursive --timeout=10000",
     "prepare:watch": "node -e \"require('prepare-package/watch')()\"",
-    "open": "open test/browser.html"
+    "open": "open test/browser.html",
+    "serve": "npx serve ."
   },
   "exports": {
     ".": {
