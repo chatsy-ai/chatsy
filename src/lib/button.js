@@ -33,6 +33,14 @@ export function createButton(instance) {
         0% { transform: scale(1); opacity: 1; }
         100% { transform: scale(0); opacity: 0; }
       }
+      [id$="-btn"]::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+      }
     `;
     document.head.appendChild(style);
   }

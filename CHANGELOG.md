@@ -15,6 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.13] - 2026-03-30
+### Fixed
+- Chat button outer edge (box-shadow area) was not clickable — added ::before pseudo-element to extend hit area
+
+---
 ## [2.0.12] - 2026-03-25
 ### Fixed
 - Mobile iframe now uses fixed positioning with all edges pinned, matching Intercom's approach
