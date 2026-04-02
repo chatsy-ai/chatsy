@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [2.0.14] - 2026-04-01
+### Changed
+- Replace dynamic ID selector with static class for button hit-area pseudo-element
+- Use `data-chatsy-id` attribute for instance identification instead of element ID
+
+---
 ## [2.0.13] - 2026-03-30
 ### Fixed
 - Chat button outer edge (box-shadow area) was not clickable — added ::before pseudo-element to extend hit area

@@ -33,7 +33,7 @@ export function createButton(instance) {
         0% { transform: scale(1); opacity: 1; }
         100% { transform: scale(0); opacity: 0; }
       }
-      [id$="-btn"]::before {
+      .chatsy-btn::before {
         content: '';
         position: absolute;
         top: -10px;
@@ -47,7 +47,8 @@ export function createButton(instance) {
 
   // Button
   const btn = document.createElement('div');
-  btn.id = instance._instanceId + '-btn';
+  btn.className = 'chatsy-btn';
+  btn.setAttribute('data-chatsy-id', instance._instanceId);
   btn.setAttribute('role', 'button');
   btn.setAttribute('aria-label', 'Open chat');
   btn.setAttribute('tabindex', '0');
