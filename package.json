@@ -37,7 +37,8 @@
         "fileName": "chatsy.min.js"
       }
     },
-    "replace": {}
+    "replace": {},
+    "hooks": {}
   },
   "engines": {
     "node": ">=16"
@@ -62,9 +63,7 @@
   "homepage": "https://chatsy.ai",
   "devDependencies": {
     "mocha": "^11.7.5",
-    "prepare-package": "^2.0.7"
+    "prepare-package": "^2.3.0"
   },
-  "dependencies": {
-    "itwcw-package-analytics": "^1.0.8"
-  }
+  "private": false
 }

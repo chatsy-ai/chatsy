@@ -15,6 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `Security` in case of vulnerabilities.
 
 ---
+## [Unreleased]
+### Removed
+- (no issue) - The install counter `itwcw-package-analytics` is gone from the dependencies.
+
+---
 ## [2.0.14] - 2026-04-01
 ### Changed
 - Replace dynamic ID selector with static class for button hit-area pseudo-element
